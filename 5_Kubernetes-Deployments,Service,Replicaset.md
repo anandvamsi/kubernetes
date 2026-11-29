@@ -184,3 +184,15 @@ security features and capabilities please refer to
 </body>
 </html>
 ```
+
+## Using Cluster IP
+To invoke the application using the  Cluster Ip
+```bash
+kubectl get service/nginx-service
+NAME            TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+nginx-service   NodePort   172.20.119.130   <none>        80:32662/TCP   13m
+```
+
+```bash
+curl http://172.20.119.130
+```
