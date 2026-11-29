@@ -133,3 +133,54 @@ spec:
     - port: 8080
       targetPort: 8080
 ```
+
+## Expose.
+Its possible to expose the application without creating service.yaml using Expose
+```bash
+kubectl expose deployment <Deployment name> \
+  --type=NodePort \
+  --port=80 \
+  --target-port=80 \
+  --name=nginx-service
+```
+
+### To view the endpoints 
+```bash
+kubectl get endpoints
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME            ENDPOINTS                     AGE
+kubernetes      10.244.149.237:6443           8m47s
+nginx-service   172.17.0.5:80,172.17.0.6:80   18s
+```
+
+### To Test the webpage
+```bash
+curl http://172.17.0.5
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+```
