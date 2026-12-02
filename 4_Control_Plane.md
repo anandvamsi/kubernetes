@@ -43,5 +43,69 @@ Job/TTL Controller | Handles cleanup of completed jobs and TTL-based cleanup.
 Endpoint Controller | Manages the endpoint objects tied to services.
 ```
 
-
 Master nodes requires less resources(CPU|RAM|Storage) compared to worker nodes.
+
+
+
+## CNI 
+CNI (Container Network Interface) is the Kubernetes networking framework that assigns IP addresses and enables communication between Pods, Nodes, Services, and external networks through a pluggable networking solution such as Calico, Cilium, OVN-Kubernetes, or AWS VPC CNI.
+
+### Common CNI plugins
+```bash
+CNI	Description
+Calico	        Most popular, supports Network Policies
+Cilium	        eBPF-based, high performance
+Flannel	        Simple networking solution
+Weave           Net	Easy setup networking
+Amazon VPC CNI	Used in AWS EKS
+OVN-Kubernetes	Used in OpenShift
+Antrea	        VMware-backed networking
+Canal	          Flannel + Calico
+```
+
+### aws-node
+
+aws-node is the Amazon VPC CNI plugin running in your EKS cluster.
+
+The aws-node component is responsible for:
+- Allocating IP addresses to Pods
+- Managing Elastic Network Interfaces (ENIs)
+- Configuring routes
+- Connecting Pods to your VPC network
+- Supporting Security Groups for Pods (if enabled)
+
+Without aws-node, Pods cannot receive IP addresses and will remain in a pending/not-ready state
+
+```In EKS with the default Amazon VPC CNI (aws-node), Pods get real IP addresses from the VPC subnet```
+
+```bash
+kubectl get ds -n kube-system
+NAME       DESIRED   CURRENT   READY
+aws-node   10        10        10
+```
+
+### Here is the process
+```bash
+Pod Created
+    ↓
+aws-node
+    ↓
+Assign VPC IP Address
+    ↓
+Configure Networking
+    ↓
+Pod can communicate
+```
+
+### Few commands associated with AWS node
+```bash
+kubectl get pods -n kube-system -l k8s-app=aws-node
+kubectl describe pod <aws-node-pod> -n kube-system
+## Look for 
+aws-node
+aws-eks-nodeagent
+```
+
+
+
+
