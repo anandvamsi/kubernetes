@@ -76,6 +76,32 @@ The aws-node component is responsible for:
 
 Without aws-node, Pods cannot receive IP addresses and will remain in a pending/not-ready state
 
+Consider an example a VPC Subnet: 10.0.1.0/24
+
+```bash
+ENI
+├── 10.0.1.100 (Primary)
+├── 10.0.1.101
+├── 10.0.1.102
+├── 10.0.1.103
+└── 10.0.1.104
+```
+
+Pods Received the IP address
+```bash
+Pod-1 -> 10.0.1.101
+Pod-2 -> 10.0.1.102
+Pod-3 -> 10.0.1.103
+```
+
+### Biggest advantage is , Pods can directly communicate with:
+- EC2 instances
+- RDS databases
+- Load Balancers
+- On-premises networks (via VPN/Direct Connect) and Other Pods
+without additional encapsulation or overlay networking.
+
+
 ```In EKS with the default Amazon VPC CNI (aws-node), Pods get real IP addresses from the VPC subnet```
 
 ```bash
@@ -105,7 +131,3 @@ kubectl describe pod <aws-node-pod> -n kube-system
 aws-node
 aws-eks-nodeagent
 ```
-
-
-
-
