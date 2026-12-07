@@ -73,3 +73,26 @@ Here is the Max pod formula
 ```bash
 maxPods = (Number of ENIs × (IPv4 addresses per ENI - 1)) + 2
 ```
+
+## Networking Policies
+Network Policies are one of the key mechanisms used to implement micro-segmentation inside a cluster, ensuring each application component can only talk to the services it truly needs.
+
+Network Policy is a resource that controls which pods can communicate with other pods, namespaces, or external endpoints.
+```Think of it as a firewall for Pods```
+
+## Why use Network Policies?
+For example:
+- Frontend pods should talk to Backend pods.
+- Backend pods should talk to Database pods.
+- Frontend pods should not directly access Database pod
+
+### Usecase
+Only application pods can connect to MySQL/PostgreSQL.
+
+In Th Amazon EKS, Using AWS VPC CNI 
+```bash
+kubectl get daemonset aws-node -n kube-system
+kubectl describe daemonset aws-node -n kube-system
+ENABLE_NETWORK_POLICY=true
+```
+
