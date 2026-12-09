@@ -158,3 +158,18 @@ spec:
 ```
 Allow traffic to pods
 inside the kube-system namespace
+
+
+## Golden Rule for setting up rules
+
+```bash
+A mature production Kubernetes cluster should have:
+
+✅ Default Deny Ingress
+ ✅ Default Deny Egress
+ ✅ DNS Exception
+ ✅ Namespace Segmentation
+ ✅ Application-Specific Policies
+ ✅ Monitoring Visibility (Cilium Hubble/Calico)
+ ✅ Periodic Policy Audits
+```
