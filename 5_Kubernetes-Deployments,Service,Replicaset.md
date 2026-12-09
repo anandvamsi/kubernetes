@@ -114,6 +114,11 @@ Services enable communication between various components in a Kubernetes cluster
 There are different types of :
 ```ClusterIP (default)```: Exposes the service on a cluster-internal IP. Only accessible within the cluster
 ```NodePort```: Exposes the service on each Node’s IP at a static port. Accessible from outside the cluster using <NodeIP>:<NodePort>.
+Mostly used for:
+ - Testing
+ - Lab environments
+ - Some NGINX Ingress deployments
+
 ```LoadBalancer```: Creates an external load balancer (e.g., AWS ELB, Google Cloud Load Balancer) and assigns a fixed, external IP to the service.
 ```ExternalName```: Maps the service to the contents of the externalName field (e.g., a DNS name). No proxying of any kind is set up.
  
