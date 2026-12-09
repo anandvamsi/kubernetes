@@ -95,4 +95,66 @@ kubectl get daemonset aws-node -n kube-system
 kubectl describe daemonset aws-node -n kube-system
 ENABLE_NETWORK_POLICY=true
 ```
+## Kubernetes network Policy
+A network Policy is K8s resources that acts like pod level firewall
+it controls
+- Ingress
+- Egress
 
+```By Default any Pod can talk to any Pod and NetworkPolicy changes this to Zero Trust Networking```
+
+
+Without Network Policies
+PodA --> PodB
+PodB --> Database
+PodA --> Internet
+
+
+### Production Strategy 
+
+####  step 1 Default Deny Everything which results to Nothing talks to anything
+```bash
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+```
+
+#### Step 2 Allow DNS
+Without DNS pods cannot resolve
+```bash
+Pods cannot resolve:
+amazonaws.com
+google.com
+internal services
+```
+### Allowing DNS to resolve
+```bash
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+```
+Allow traffic to pods
+inside the kube-system namespace
