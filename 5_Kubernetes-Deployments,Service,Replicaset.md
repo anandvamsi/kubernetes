@@ -113,6 +113,11 @@ Services enable communication between various components in a Kubernetes cluster
 
 There are different types of :
 ```ClusterIP (default)```: Exposes the service on a cluster-internal IP. Only accessible within the cluster
+- Reachable only within the cluster
+- More secure
+- Lower cost
+- Standard production design
+
 ```NodePort```: Exposes the service on each Node’s IP at a static port. Accessible from outside the cluster using <NodeIP>:<NodePort>.
 Mostly used for:
  - Testing
